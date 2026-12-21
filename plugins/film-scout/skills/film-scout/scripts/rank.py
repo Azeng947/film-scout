@@ -1,4 +1,4 @@
-"""Recompute an editorial shortlist from an annotated evidence log. Python 3.9+."""
+"""Film Scout 2.0 decision engine and backward-compatible 1.0 replay. Python 3.10+."""
 import argparse
 import json
 from datetime import date
@@ -67,7 +67,7 @@ def sample(a, today, window, platform):
     return n, k, gap
 
 
-def rank(doc):
+def replay_v1(doc):
     today = date.fromisoformat(doc["date"])
     window = doc.get("window_days", 90)
     demand_window = doc.get("demand_days", 30)
@@ -152,6 +152,19 @@ def rank(doc):
             picks.setdefault(item["film"], item["id"])
     out["shortlist"] = list(picks.values())
     return out
+
+
+def rank(doc):
+    version = doc.get("version")
+    if version == 2:
+        from opportunities import evaluate
+        return evaluate(doc)
+    if version not in (None, 1) or any("scene" in f or "routes" in f for f in doc["films"]):
+        raise ValueError("新版输入请在顶层写入 version 为数字 2")
+    result = replay_v1(doc)
+    result["version"] = 1
+    result["notice"] = "历史回放，使用旧规则。新派片请按 references/scoring.md 填 version 2。"
+    return result
 
 
 if __name__ == "__main__":
