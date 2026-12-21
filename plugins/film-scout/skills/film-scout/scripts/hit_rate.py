@@ -52,11 +52,27 @@ def summarize(batch, picks, results, hours=24, multiple=3, threshold=100000, mar
             raise ValueError("视频 ID 为空")
         return r["status"] == "organic" and (number(r, "hours") == hours or number(r, "views") >= threshold)
 
+    def group_rates(details, field):
+        groups = {}
+        for record in details:
+            label = record[field] or "未记录"
+            part = groups.setdefault(label, dict(assigned=0, eligible=0, hits=0))
+            part["assigned"] += 1
+            if "absolute" in record:
+                part["eligible"] += 1
+                part["hits"] += int(record["absolute"])
+        for part in groups.values():
+            n = part["eligible"]
+            part.update(missing=part["assigned"] - n, low_sample=n < 5,
+                        rate_pct=round(100 * part["hits"] / n, 2) if n else None)
+        return groups
+
     for group in ("scout", "control"):
         assigned = [p for p in selected if p["group"] == group]
         details = []
         for p in assigned:
-            item = dict(pick_id=p["pick_id"], film=p["film"])
+            item = dict(pick_id=p["pick_id"], film=p["film"], route=p.get("route", ""),
+                        decision=p.get("decision", ""), version=p.get("version", ""))
             details.append(item)
             tests = [r for r in snapshots if r["pick_id"] == p["pick_id"] and r["first"] == "1"]
             tests.sort(key=lambda r: number(r, "hours"), reverse=True)
@@ -66,6 +82,7 @@ def summarize(batch, picks, results, hours=24, multiple=3, threshold=100000, mar
                 item["pending"] = "已过窗口，缺首日证据" if late else "无首测记录"
                 continue
             t = tests[0]
+            item["length"] = "长版" if number(t, "seconds") >= 60 else "短版"
             if any(r["status"] != "organic" for r in tests):
                 item["pending"] = "非自然流量或状态异常"
                 continue
@@ -105,7 +122,10 @@ def summarize(batch, picks, results, hours=24, multiple=3, threshold=100000, mar
         covered = counts["absolute"]["eligible"]
         coverage = round(100 * covered / len(details), 2) if details else None
         report[group] = dict(assigned=len(details), coverage_pct=coverage,
-                             details=details, all_posts=all_posts, **counts)
+                             details=details, all_posts=all_posts, by_route=group_rates(details, "route"),
+                             by_decision=group_rates(details, "decision"),
+                             by_version=group_rates(details, "version"),
+                             by_length=group_rates([i for i in details if "length" in i], "length"), **counts)
     report["difference_pp"] = {}
     for kind in ("relative", "absolute", "all_posts"):
         a, b = [report[group][kind] for group in ("scout", "control")]
