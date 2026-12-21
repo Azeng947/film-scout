@@ -1,1 +1,1 @@
-batch,pick_id,film,title,year,country,group,account,format,scene,opening,payoff,risk,status,score,source,decision_date,pattern
+batch,pick_id,film,title,year,country,group,account,format,scene,opening,payoff,risk,status,score,source,decision_date,pattern,version,route,question,planned_seconds,decision,coverage,short_unanswered,long_scene,answered,followup,checked,theatrical_us,streaming_us,recheck_date
