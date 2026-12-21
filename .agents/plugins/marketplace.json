@@ -1,0 +1,20 @@
+{
+  "name": "film-scout-team",
+  "interface": {
+    "displayName": "影视团队技能"
+  },
+  "plugins": [
+    {
+      "name": "film-scout",
+      "source": {
+        "source": "local",
+        "path": "./plugins/film-scout"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
