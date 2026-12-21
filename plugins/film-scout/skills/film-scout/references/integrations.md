@@ -6,7 +6,7 @@
 |---|---|---|
 | [Marvae / douban-cli](https://github.com/Marvae/douban-cli/tree/main/skills/douban-cli) | 补充中文片名、相似影片与口碑 | 可选本机命令行。已安装时可用 `douban movie "片名"`、`douban rank 悬疑`，先看当前版本帮助。未安装时查公开发行页即可。 |
 | [影视解读赛道定位](https://github.com/old0322/film-interpretation-methodology-course/tree/main/position-film-interpretation-niche) | 从观众处境找合适影片 | 将长期选题问题改写成“第一次刷到也能看懂的矛盾”，独立编写操作规则。 |
-| [KV 电影化叙事](https://github.com/Kvxw1105/kv-skills/tree/main/skills/kv-cinematic-intelligence-narrative) | 参考分项判断、反转与兑现 | 为三种剪法重新设计 70 分内容与 30 分市场证据，独立实现 `rank.py`。 |
+| [KV 电影化叙事](https://github.com/Kvxw1105/kv-skills/tree/main/skills/kv-cinematic-intelligence-narrative) | 参考分项判断、反转与兑现 | 为三种剪法独立实现 `rank.py` 与 `opportunities.py`，2.0 结合供需、评论、场景和时机排序。 |
 | [Zenstory / video-recap-skills](https://github.com/zenstory-ai/video-recap-skills) | 从原片定位场景，按成片形式选镜头 | `cues.py` 改编了上游字幕解析和镜头分段代码。另写了 FFmpeg 画面变化扫描、关键词检索和窗口抽帧。 |
 | [影视解说热度研究](https://github.com/NJUROBBIE/film-commentary-lab) | 对照选题判断和历史表现 | 采用“先筛选、再回看”的思路，独立实现 `review.py`。原项目基于抖音，仓库未提供训练权重，这里没有移植预测模型。 |
 
