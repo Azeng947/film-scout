@@ -43,3 +43,11 @@ python scripts/review.py results.csv video-001 --market account
 按 `pattern`、形式、账号和剪辑师拆分历史记录。优先看不同影片上反复命中的规律，保留失败分母。1 中 1 不直接压过 7 中 12。先在早期批次形成判断，再去新批次检验。主选与原方法需要同等制作资源、可比账号和完整观察窗口。不同批次的比例合并时先加分子分母，不直接平均百分比。
 
 开头留存弱先查第一帧，兑现前集中退出查铺垫长度，完播高但分享弱查情绪价值。播放低时也查推荐资格、投放、发布时间、账号和实际执行是否偏离。每次只换一个变量。不用单条表现证明影片或剪辑师一定有问题。
+
+## 比较 2.0 的选择
+
+[派片表](../assets/picks.csv) 保留旧列并增加选题字段。`version` 填 2.0，`route` 只填一个主发现路径，`question` 写观众具体问题。`planned_seconds` 是拟剪秒数，`decision` 填派片动作，`coverage` 是有证据的权重。`score` 缺证据时保留空白，另记已知得分和待查项。
+
+`short_unanswered`、`long_scene`、`answered` 分别是同幕未回答的短版、同幕长版、已经回答的版本。`followup` 和 `checked` 为追问人数与评论样本人数。`theatrical_us`、`streaming_us`、`recheck_date` 分别记录美国院线、流媒体、下次复核日期，未知留空。
+
+复盘时分别按主路径、决策、是否做满一分钟汇总。用 `python scripts/hit_rate.py picks.csv results.csv B01` 看 `by_route` 与 `by_decision`，与同账号、同形式、同窗口的原方法放在一起比较。低于五部先展示分子、分母及缺测。核对实际长度与预期、有没有真正剪到被追问的动作。不要在表现出来后改主路径或首测标签。
